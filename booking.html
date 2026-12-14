@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>LaundriGo — Pesan Laundry</title>
+  <meta name="description" content="Formulir pemesanan jasa laundry antar-jemput online LaundriGo.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-light app-page">
+
+  <!-- Header -->
+  <header class="home-header">
+    <div class="home-header-inner">
+      <a href="index.html" class="home-brand">
+        <img src="assets/logo.png" alt="LaundriGo Logo">
+        <span class="home-brand-name">Laundri<span>Go</span></span>
+      </a>
+
+      <nav class="home-nav-links" aria-label="Navigasi Utama">
+        <a href="index.html" class="home-nav-link">Beranda</a>
+        <a href="booking.html" class="home-nav-link active">Pesan Laundry</a>
+        <a href="orders.html" class="home-nav-link">Pesanan Saya</a>
+        <a href="profile.html" class="home-nav-link">Profil Saya</a>
+        <a href="login.html" class="home-nav-link home-nav-logout">Keluar</a>
+      </nav>
+
+      <div class="home-header-actions">
+        <a href="orders.html" class="btn-secondary btn-sm" style="padding:9px 16px;border-radius:12px;">
+          Pesanan Saya
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="app-page-main">
+    <div class="page-intro">
+      <h1>Pesan Laundry</h1>
+      <p>Isi data penjemputan dan pilih layanan laundry sesuai kebutuhan Anda.</p>
+    </div>
+
+    <div class="booking-clean-grid">
+      <!-- Formulir Pemesanan -->
+      <form id="bookingForm" class="clean-card" novalidate>
+        <h2 class="clean-card-title">Formulir Pemesanan</h2>
+
+        <div class="booking-form-grid">
+          <div class="clean-field">
+            <label for="bookingFullName">Nama Lengkap *</label>
+            <input type="text" id="bookingFullName" class="clean-input" placeholder="Contoh: Budi Santoso" required>
+          </div>
+
+          <div class="clean-field">
+            <label for="bookingPhone">Nomor WhatsApp *</label>
+            <input type="tel" id="bookingPhone" class="clean-input" placeholder="Contoh: 081234567890" required>
+          </div>
+
+          <div class="clean-field full-span">
+            <label for="bookingAddress">Alamat Penjemputan *</label>
+            <textarea id="bookingAddress" class="clean-textarea" placeholder="Masukkan alamat lengkap penjemputan pakaian Anda" required></textarea>
+          </div>
+
+          <div class="clean-field full-span">
+            <label>Pilih Layanan *</label>
+            <div class="service-choice-grid" id="bookingServiceOptions">
+              <!-- Diisi dinamis oleh booking.js -->
+            </div>
+          </div>
+
+          <div class="clean-field">
+            <label for="bookingWeight">Berat Laundry (kg) *</label>
+            <input type="number" id="bookingWeight" class="clean-input" min="1" max="100" step="0.5" value="3" required>
+          </div>
+
+          <div class="clean-field">
+            <label for="bookingDate">Tanggal Penjemputan *</label>
+            <input type="date" id="bookingDate" class="clean-input" required>
+          </div>
+
+          <div class="clean-field full-span">
+            <label for="bookingTime">Waktu Penjemputan *</label>
+            <select id="bookingTime" class="clean-select" required>
+              <option value="">Pilih waktu penjemputan</option>
+              <option value="08:00 - 10:00 WIB" selected>08:00 - 10:00 WIB</option>
+              <option value="11:00 - 13:00 WIB">11:00 - 13:00 WIB</option>
+              <option value="14:00 - 16:00 WIB">14:00 - 16:00 WIB</option>
+              <option value="18:00 - 20:00 WIB">18:00 - 20:00 WIB</option>
+            </select>
+          </div>
+
+          <div class="clean-field full-span">
+            <label for="bookingNotes">Catatan Tambahan (Opsional)</label>
+            <textarea id="bookingNotes" class="clean-textarea" placeholder="Contoh: Pisahkan pakaian putih, hubungi saat sudah di depan rumah..."></textarea>
+          </div>
+        </div>
+
+        <p id="bookingValidationMsg" style="display:none;margin-top:14px;color:#EF4444;font-size:0.85rem;font-weight:600;"></p>
+      </form>
+
+      <!-- Ringkasan Pesanan -->
+      <aside class="clean-card-soft" style="position:sticky;top:88px;">
+        <h2 class="clean-card-title">Ringkasan Pesanan</h2>
+
+        <div class="summary-row">
+          <span>Jenis Layanan</span>
+          <strong id="summaryService">Cuci dan Lipat</strong>
+        </div>
+        <div class="summary-row">
+          <span>Berat Laundry</span>
+          <strong id="summaryWeight">3 kg</strong>
+        </div>
+        <div class="summary-row">
+          <span>Harga per kg</span>
+          <strong id="summaryUnitPrice">Rp 37.500/kg</strong>
+        </div>
+        <div class="summary-row">
+          <span>Jadwal Penjemputan</span>
+          <strong id="summarySchedule">-</strong>
+        </div>
+
+        <div class="summary-total-box">
+          <span>Total Estimasi</span>
+          <strong id="summaryTotal">Rp 112.500</strong>
+        </div>
+
+        <button type="button" id="confirmOrderBtn" class="btn-primary btn-block" style="margin-top:20px;padding:14px 20px;border-radius:14px;font-size:0.95rem;">
+          <i data-lucide="check-circle-2"></i>
+          <span>Konfirmasi Pesanan</span>
+        </button>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Navigasi Bawah Khusus Layar HP -->
+  <nav class="home-mobile-bottom-nav" aria-label="Navigasi Mobile">
+    <a href="index.html" class="nav-item">
+      <i data-lucide="home"></i>
+      <span>Beranda</span>
+    </a>
+    <a href="booking.html" class="nav-item active">
+      <i data-lucide="plus-circle"></i>
+      <span>Pesan Laundry</span>
+    </a>
+    <a href="orders.html" class="nav-item">
+      <i data-lucide="package"></i>
+      <span>Pesanan Saya</span>
+    </a>
+    <a href="profile.html" class="nav-item">
+      <i data-lucide="user"></i>
+      <span>Profil Saya</span>
+    </a>
+    <a href="login.html" class="nav-item">
+      <i data-lucide="log-out"></i>
+      <span>Keluar</span>
+    </a>
+  </nav>
+
+  <!-- Modal Pesanan Berhasil -->
+  <div class="modal-overlay" id="orderSuccessModal" style="align-items:center;justify-content:center;padding:16px;">
+    <div class="modal-drawer success-drawer" style="max-width:440px;width:100%;border-radius:20px;">
+      <div class="success-animation-wrap">
+        <div class="success-icon-bubble">
+          <i data-lucide="check" class="icon-white-large"></i>
+        </div>
+      </div>
+      <h3 class="success-title">Pesanan Berhasil Dibuat!</h3>
+      <p class="success-desc">Pesanan laundry Anda sudah tersimpan. Kurir akan menjemput pakaian sesuai jadwal yang dipilih.</p>
+
+      <div class="success-order-box">
+        <span class="label">Nomor ID Pesanan Anda</span>
+        <span class="order-code" id="successOrderId">LDG-00000</span>
+      </div>
+
+      <div class="success-actions">
+        <button type="button" class="btn-primary btn-block" id="btnTrackConfirmedOrder">
+          <i data-lucide="package"></i>
+          <span>Lihat di Pesanan Saya</span>
+        </button>
+        <button type="button" class="btn-secondary btn-block" id="btnBackToHomeAfterOrder">
+          <span>Kembali ke Beranda</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainerDesktop" style="position:fixed;top:24px;right:24px;left:auto;width:320px;z-index:9999;"></div>
+
+  <script src="shared.js"></script>
+  <script src="booking.js"></script>
+</body>
+</html>

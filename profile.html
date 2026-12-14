@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>LaundriGo — Profil Pengguna & Pengaturan Akun</title>
+  <meta name="description" content="Kelola data pribadi, alamat penjemputan, poin reward CleanPoints, dan pengaturan akun LaundriGo Anda.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Desktop PC Mode Stylesheet -->
+  <link rel="stylesheet" href="desktop.css">
+</head>
+<body class="theme-light desktop-pc-mode app-page">
+
+  <!-- Header -->
+  <header class="home-header">
+    <div class="home-header-inner">
+      <a href="index.html" class="home-brand">
+        <img src="assets/logo.png" alt="LaundriGo Logo">
+        <span class="home-brand-name">Laundri<span>Go</span></span>
+      </a>
+
+      <nav class="home-nav-links" aria-label="Navigasi Utama">
+        <a href="index.html" class="home-nav-link">Beranda</a>
+        <a href="booking.html" class="home-nav-link">Pesan Laundry</a>
+        <a href="orders.html" class="home-nav-link">Pesanan Saya</a>
+        <a href="profile.html" class="home-nav-link active">Profil Saya</a>
+        <a href="login.html" class="home-nav-link home-nav-logout">Keluar</a>
+      </nav>
+
+      <div class="home-header-actions">
+        <a href="booking.html" class="btn-primary btn-sm" style="padding:9px 16px;border-radius:12px;">
+          Pesan Sekarang
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-layout-wrapper">
+    <!-- DESKTOP PC LAYOUT for Profile -->
+    <div class="desktop-pc-layout">
+      <main class="desktop-main-content">
+        <div class="desktop-page-header">
+          <div>
+            <h1 class="page-header-title">Profil Saya</h1>
+            <p class="page-header-sub">Kelola data pribadi dan pengaturan akun Anda</p>
+          </div>
+        </div>
+        <div class="desktop-profile-grid">
+          <!-- Aside: Avatar Card -->
+          <div class="desktop-profile-aside">
+            <div class="profile-avatar-card">
+              <div class="profile-avatar-lg" id="desktopProfileAvatar">JD</div>
+              <div class="profile-name-lg" id="desktopProfileName">Jane Doe</div>
+              <div class="profile-tier-badge">
+                <i data-lucide="star" style="width:13px;height:13px;"></i>
+                <span id="desktopProfileTier">Gold Member</span>
+              </div>
+              <div class="profile-points-row">
+                <i data-lucide="zap" style="width:14px;height:14px;color:var(--color-primary);"></i>
+                <strong id="desktopProfilePoints">240</strong> CleanPoints
+              </div>
+            </div>
+            <div class="desktop-card">
+              <div class="desktop-card-header">
+                <div class="desktop-card-title">Pengaturan Cepat</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <button type="button" id="desktopThemeToggle" class="btn-text-icon" style="width:100%;justify-content:flex-start;gap:10px;border-radius:var(--radius-md);">
+                  <i data-lucide="moon" style="width:16px;height:16px;"></i>
+                  Mode Gelap
+                </button>
+                <a href="login.html" class="btn-text-icon" style="width:100%;justify-content:flex-start;gap:10px;border-radius:var(--radius-md);">
+                  <i data-lucide="log-in" style="width:16px;height:16px;"></i>
+                  Ganti Akun / Masuk
+                </a>
+                <button type="button" id="logoutBtn" class="btn-text-icon" style="width:100%;justify-content:flex-start;gap:10px;border-radius:var(--radius-md);color:var(--color-danger);border-color:var(--color-danger);">
+                  <i data-lucide="log-out" style="width:16px;height:16px;"></i>
+                  Keluar dari Akun
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main: Profile Details -->
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="desktop-card">
+              <div class="desktop-card-header">
+                <div>
+                  <div class="desktop-card-title">Data Pribadi</div>
+                  <div class="desktop-card-subtitle">Informasi akun LaundriGo Anda</div>
+                </div>
+                <button type="button" class="btn-secondary btn-sm" id="editProfileBtn" style="font-size:0.8rem;padding:8px 16px;display:flex;align-items:center;gap:6px;">
+                  <i data-lucide="edit-2" style="width:14px;height:14px;"></i>
+                  Edit Profil
+                </button>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <div>
+                  <div style="font-size:0.72rem;font-weight:700;color:var(--color-gray);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Nama Lengkap</div>
+                  <div style="font-size:0.9rem;font-weight:600;color:var(--color-dark-navy);" id="dpName">Muhammad Nurul Afif</div>
+                </div>
+                <div>
+                  <div style="font-size:0.72rem;font-weight:700;color:var(--color-gray);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Email</div>
+                  <div style="font-size:0.9rem;font-weight:600;color:var(--color-dark-navy);" id="dpEmail">muhnurulafif01.com</div>
+                </div>
+                <div>
+                  <div style="font-size:0.72rem;font-weight:700;color:var(--color-gray);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Nomor HP</div>
+                  <div style="font-size:0.9rem;font-weight:600;color:var(--color-dark-navy);" id="dpPhone">+62 858-6530-9455</div>
+                </div>
+                <div>
+                  <div style="font-size:0.72rem;font-weight:700;color:var(--color-gray);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;">Status Keanggotaan</div>
+                  <div style="font-size:0.9rem;font-weight:600;color:var(--color-primary);" id="dpTier">Gold Member</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="desktop-card">
+              <div class="desktop-card-header">
+                <div>
+                  <div class="desktop-card-title">Alamat Tersimpan</div>
+                  <div class="desktop-card-subtitle" id="savedAddressesCountSub">Alamat penjemputan laundry Anda</div>
+                </div>
+                <button type="button" class="btn-primary btn-sm" id="manageAddressesBtn" style="font-size:0.8rem;padding:8px 16px;display:flex;align-items:center;gap:6px;">
+                  <i data-lucide="plus" style="width:14px;height:14px;"></i>
+                  Kelola Alamat
+                </button>
+              </div>
+              <div id="desktopAddressList" style="display:flex;flex-direction:column;gap:10px;">
+                <!-- Diisi desktop.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="toast-container" id="toastContainerDesktop" style="position:fixed;top:24px;right:24px;left:auto;width:320px;z-index:9999;"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Navigasi Bawah Khusus Layar HP -->
+  <nav class="home-mobile-bottom-nav" aria-label="Navigasi Mobile">
+    <a href="index.html" class="nav-item">
+      <i data-lucide="home"></i>
+      <span>Beranda</span>
+    </a>
+    <a href="booking.html" class="nav-item">
+      <i data-lucide="plus-circle"></i>
+      <span>Pesan Laundry</span>
+    </a>
+    <a href="orders.html" class="nav-item">
+      <i data-lucide="package"></i>
+      <span>Pesanan Saya</span>
+    </a>
+    <a href="profile.html" class="nav-item active">
+      <i data-lucide="user"></i>
+      <span>Profil Saya</span>
+    </a>
+    <a href="login.html" class="nav-item">
+      <i data-lucide="log-out"></i>
+      <span>Keluar</span>
+    </a>
+  </nav>
+
+  <!-- EDIT PROFILE MODAL DRAWER -->
+  <div class="modal-overlay" id="editProfileModal">
+    <div class="modal-drawer">
+      <div class="modal-drag-handle"></div>
+      <div class="modal-header">
+        <div>
+          <span class="modal-subtitle">Profil Akun</span>
+          <h3 class="modal-title">Ubah Data Diri</h3>
+        </div>
+        <button class="btn-modal-close" id="closeEditProfileModalBtn">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <form class="modal-scroll-body" id="editProfileForm">
+        <div class="form-group">
+          <label for="editProfileName">Nama Lengkap</label>
+          <input type="text" id="editProfileName" class="custom-input" required>
+        </div>
+        <div class="form-group">
+          <label for="editProfileEmail">Alamat Email</label>
+          <input type="email" id="editProfileEmail" class="custom-input" required>
+        </div>
+        <div class="form-group">
+          <label for="editProfilePhone">Nomor WhatsApp / HP</label>
+          <input type="tel" id="editProfilePhone" class="custom-input" required>
+        </div>
+        <button type="submit" class="btn-primary btn-block">Simpan Perubahan</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADDRESS MANAGER MODAL DRAWER -->
+  <div class="modal-overlay" id="addressModal">
+    <div class="modal-drawer">
+      <div class="modal-drag-handle"></div>
+      <div class="modal-header">
+        <div>
+          <span class="modal-subtitle">Lokasi</span>
+          <h3 class="modal-title">Alamat Tersimpan</h3>
+        </div>
+        <button class="btn-modal-close" id="closeAddressModalBtn">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="modal-scroll-body">
+        <div class="address-modal-list" id="addressManagerList"></div>
+
+        <button class="btn-primary btn-block" id="btnOpenNewAddressForm">
+          <i data-lucide="plus"></i> Tambah Alamat Baru
+        </button>
+
+        <!-- New Address Form (Hidden by default) -->
+        <form class="card-step" id="newAddressForm" style="display: none; margin-top: 16px;">
+          <h4 class="card-step-title">Detail Alamat Baru</h4>
+          <div class="form-group">
+            <label for="addrLabel">Label Alamat (Contoh: Rumah, Kost, Kantor)</label>
+            <input type="text" id="addrLabel" class="custom-input" placeholder="Contoh: Rumah, Kantor, Kost" required>
+          </div>
+          <div class="form-group">
+            <label for="addrStreet">Jalan & Nomor Bangunan</label>
+            <input type="text" id="addrStreet" class="custom-input" placeholder="Contoh: Jl. Melati No. 42" required>
+          </div>
+          <div class="form-group">
+            <label for="addrCity">Kota & Kode Pos</label>
+            <input type="text" id="addrCity" class="custom-input" placeholder="Contoh: Jakarta Selatan, 12410" required>
+          </div>
+          <div class="form-group">
+            <label for="addrNotes">Catatan untuk Kurir (Opsional)</label>
+            <input type="text" id="addrNotes" class="custom-input" placeholder="Contoh: Pagar hitam, titip satpam jika sepi">
+          </div>
+          <div class="form-action-row">
+            <button type="button" class="btn-secondary" id="cancelNewAddressBtn">Batal</button>
+            <button type="submit" class="btn-primary flex-1">Simpan Alamat</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="profile.js"></script>
+  <script src="desktop.js"></script>
+</body>
+</html>
+

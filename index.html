@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>LaundriGo — Layanan Laundry Online Antar Jemput</title>
+  <meta name="description" content="Pesan layanan laundry secara online. Kami jemput pakaian kotor dan mengantarkannya kembali dalam keadaan bersih dan rapi.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-light home-page">
+
+  <!-- Header -->
+  <header class="home-header">
+    <div class="home-header-inner">
+      <a href="index.html" class="home-brand">
+        <img src="assets/logo.png" alt="LaundriGo Logo">
+        <span class="home-brand-name">Laundri<span>Go</span></span>
+      </a>
+
+      <nav class="home-nav-links" aria-label="Navigasi Utama">
+        <a href="index.html" class="home-nav-link active">Beranda</a>
+        <a href="booking.html" class="home-nav-link">Pesan Laundry</a>
+        <a href="orders.html" class="home-nav-link">Pesanan Saya</a>
+        <a href="profile.html" class="home-nav-link">Profil Saya</a>
+        <a href="login.html" class="home-nav-link home-nav-logout">Keluar</a>
+      </nav>
+
+      <div class="home-header-actions">
+        <button type="button" id="themeToggleBtn" class="btn-icon-circle" title="Mode Gelap / Terang" aria-label="Ganti Mode Gelap atau Terang">
+          <i data-lucide="moon"></i>
+        </button>
+        <a href="booking.html" class="btn-primary btn-sm" style="padding:9px 18px;border-radius:12px;">
+          Pesan Sekarang
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama Beranda -->
+  <main class="home-main">
+
+    <!-- Bagian Utama (Hero) -->
+    <section class="home-hero">
+      <div>
+        <div class="home-hero-badge">
+          <i data-lucide="truck"></i>
+          <span>Layanan Laundry Antar-Jemput</span>
+        </div>
+        <h1 class="home-hero-title">Laundry Bersih, Praktis, dan Mudah</h1>
+        <p class="home-hero-desc">
+          Pesan layanan laundry antar-jemput secara online. Kurir kami menjemput pakaian kotor dari rumah Anda dan mengantarkannya kembali dalam keadaan bersih, wangi, dan rapi.
+        </p>
+        <div class="home-hero-actions">
+          <a href="booking.html" class="btn-hero-cta">
+            <span>Pesan Sekarang</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+          <a href="orders.html" class="btn-secondary" style="padding:14px 22px;border-radius:14px;">
+            Pesanan Saya
+          </a>
+        </div>
+      </div>
+
+      <div class="home-hero-art">
+        <img src="assets/images/banner-delivery.svg" alt="Ilustrasi layanan antar jemput laundry LaundriGo">
+      </div>
+    </section>
+
+    <!-- Pesanan Aktif (jika ada, diisi oleh home.js) -->
+    <div class="active-order-summary-card" id="activeOrderSummaryCard" style="display:none;"></div>
+
+    <!-- Bagian Info Jenis Layanan -->
+    <section class="home-section" id="layanan">
+      <div class="home-section-head">
+        <div>
+          <h2 class="home-section-title">Jenis Layanan Laundry</h2>
+          <p class="home-section-sub">Pilih perawatan pakaian sesuai kebutuhan Anda</p>
+        </div>
+        <a href="booking.html" class="btn-link" id="seeAllServicesBtn">
+          Pesan Sekarang <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
+        </a>
+      </div>
+
+      <div class="home-services-grid" id="servicesGrid">
+        <!-- Diisi oleh home.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Navigasi Bawah Khusus Layar HP -->
+  <nav class="home-mobile-bottom-nav" aria-label="Navigasi Mobile">
+    <a href="index.html" class="nav-item active">
+      <i data-lucide="home"></i>
+      <span>Beranda</span>
+    </a>
+    <a href="booking.html" class="nav-item">
+      <i data-lucide="plus-circle"></i>
+      <span>Pesan Laundry</span>
+    </a>
+    <a href="orders.html" class="nav-item">
+      <i data-lucide="package"></i>
+      <span>Pesanan Saya</span>
+    </a>
+    <a href="profile.html" class="nav-item">
+      <i data-lucide="user"></i>
+      <span>Profil Saya</span>
+    </a>
+    <a href="login.html" class="nav-item">
+      <i data-lucide="log-out"></i>
+      <span>Keluar</span>
+    </a>
+  </nav>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainerDesktop" style="position:fixed;top:24px;right:24px;left:auto;width:320px;z-index:9999;"></div>
+
+  <script src="shared.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>

@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LaundriGo — Dasbor Admin & Manajemen Stok Pesanan</title>
+  <meta name="description" content="Portal Admin Workshop LaundriGo untuk mengelola antrean pesanan, status pencucian, dan inventaris bahan baku laundry.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="desktop.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="theme-light admin-body">
+
+  <!-- Top Admin Navbar -->
+  <header class="admin-navbar">
+    <div class="admin-nav-left">
+      <a href="admin.html" class="admin-brand-link">
+        <img src="assets/logo.png" alt="LaundriGo" class="admin-logo-img">
+        <div class="admin-brand-title">Laundri<span>Go</span></div>
+      </a>
+      <span class="admin-portal-badge">
+        <i data-lucide="shield-check" style="width:13px;height:13px;"></i>
+        Admin Workshop &amp; Stok
+      </span>
+    </div>
+
+    <div class="admin-nav-right">
+      <a href="index.html" class="btn-storefront-switch" title="Lihat Tampilan Aplikasi Pengguna / Pelanggan">
+        <i data-lucide="external-link"></i>
+        <span>Buka Mode Pelanggan</span>
+      </a>
+
+      <button id="adminThemeToggleBtn" class="btn-icon-circle" title="Ganti Mode Gelap / Terang">
+        <i data-lucide="moon"></i>
+      </button>
+
+      <div class="admin-profile-pill">
+        <div class="admin-avatar-small">AW</div>
+        <div class="admin-role-info">
+          <span class="admin-user-name">Admin Workshop</span>
+          <span class="admin-user-role">Kepala Operasional</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="admin-layout">
+
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-heading">Menu Operasional</div>
+      
+      <button class="admin-nav-btn active" data-tab="tabOverview">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Ringkasan Dasbor</span>
+      </button>
+
+      <button class="admin-nav-btn" data-tab="tabOrders">
+        <i data-lucide="package-search"></i>
+        <span>Kelola Pesanan</span>
+        <span class="nav-badge-pill pill-blue" id="sidebarOrderCount">3</span>
+      </button>
+
+      <button class="admin-nav-btn" data-tab="tabInventory">
+        <i data-lucide="boxes"></i>
+        <span>Stok Bahan Baku</span>
+        <span class="nav-badge-pill pill-danger" id="sidebarLowStockCount">2</span>
+      </button>
+
+      <button class="admin-nav-btn" data-tab="tabLogs">
+        <i data-lucide="history"></i>
+        <span>Riwayat Mutasi Stok</span>
+      </button>
+
+      <div class="sidebar-heading" style="margin-top:12px;">Pintasan Cepat</div>
+      
+      <button class="admin-nav-btn" id="btnQuickNewOrder">
+        <i data-lucide="plus-circle" style="color:var(--color-primary);"></i>
+        <span>+ Pesanan Manual</span>
+      </button>
+
+      <button class="admin-nav-btn" id="btnQuickRestock">
+        <i data-lucide="arrow-down-circle" style="color:var(--color-success);"></i>
+        <span>+ Restock Cepat</span>
+      </button>
+
+      <!-- Workshop Status Box -->
+      <div class="sidebar-workshop-box">
+        <div class="workshop-status-row">
+          <span class="online-dot"></span>
+          <span>Workshop Utama Aktif</span>
+        </div>
+        <p class="workshop-hint-text">
+          Sistem otomatis menyinkronkan status pesanan dan pengurangan stok deterjen, pewangi, &amp; plastik packing secara real-time.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-content">
+
+      <!-- ====================================================
+           TAB 1: RINGKASAN & OVERVIEW
+           ==================================================== -->
+      <section class="admin-tab-view active-tab" id="tabOverview">
+        <div class="admin-page-header">
+          <div class="page-title-group">
+            <h1>Ringkasan Operasional Laundry &amp; Stok</h1>
+            <p>Pantau status harian cucian pelanggan dan ketersediaan bahan workshop.</p>
+          </div>
+          <div class="header-action-group">
+            <button class="btn-primary btn-sm" id="btnHeaderNewOrder" style="display:flex;align-items:center;gap:6px;padding:9px 18px;">
+              <i data-lucide="plus" style="width:16px;height:16px;"></i>
+              <span>Tambah Pesanan</span>
+            </button>
+            <button class="btn-secondary btn-sm" id="btnHeaderRestock" style="display:flex;align-items:center;gap:6px;padding:9px 18px;">
+              <i data-lucide="package-plus" style="width:16px;height:16px;"></i>
+              <span>Restock Bahan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Metrics Grid -->
+        <div class="kpi-metrics-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Pesanan</span>
+              <div class="kpi-icon-wrap kpi-blue"><i data-lucide="shopping-bag"></i></div>
+            </div>
+            <div class="kpi-value" id="kpiTotalOrders">0</div>
+            <div class="kpi-subtext"><span class="highlight-green" id="kpiActiveOrdersBadge">0 Aktif</span> dalam proses</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Estimasi Pendapatan</span>
+              <div class="kpi-icon-wrap kpi-green"><i data-lucide="wallet"></i></div>
+            </div>
+            <div class="kpi-value" id="kpiTotalRevenue">Rp 0</div>
+            <div class="kpi-subtext">Dari seluruh transaksi tercatat</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Cucian Ditangani</span>
+              <div class="kpi-icon-wrap kpi-purple"><i data-lucide="scale"></i></div>
+            </div>
+            <div class="kpi-value" id="kpiTotalWeight">0 kg</div>
+            <div class="kpi-subtext">Beban mesin cuci workshop</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Peringatan Stok Bahan</span>
+              <div class="kpi-icon-wrap kpi-rose"><i data-lucide="alert-triangle"></i></div>
+            </div>
+            <div class="kpi-value" id="kpiLowStockCount">0 Item</div>
+            <div class="kpi-subtext highlight-danger">Perlu restock segera</div>
+          </div>
+        </div>
+
+        <!-- Low Stock Alert Banner (Dynamic) -->
+        <div class="inventory-alert-banner" id="overviewAlertBanner" style="display:none;">
+          <div class="alert-banner-left">
+            <div class="alert-banner-icon"><i data-lucide="bell-ring"></i></div>
+            <div class="alert-banner-text">
+              <h4 id="alertBannerTitle">Perhatian: Bahan Baku Menipis!</h4>
+              <p id="alertBannerDesc">Ada beberapa bahan baku laundry di bawah batas minimum.</p>
+            </div>
+          </div>
+          <button class="btn-primary btn-sm" id="btnAlertRestock" style="background:#D97706;border:none;white-space:nowrap;">
+            Periksa &amp; Restock
+          </button>
+        </div>
+
+        <!-- Split Grid: 5 Pesanan Terkini & Stok Kritis -->
+        <div class="desktop-two-col col-6-4" style="align-items:start;">
+          
+          <!-- Recent Orders Card -->
+          <div class="admin-card">
+            <div class="desktop-card-header">
+              <div>
+                <div class="desktop-card-title">Antrean Pesanan Terkini</div>
+                <div class="desktop-card-subtitle">Pesanan yang memerlukan perhatian operasional</div>
+              </div>
+              <button class="btn-link" onclick="document.querySelector('[data-tab=\'tabOrders\']').click();" style="font-size:0.8rem;font-weight:700;">
+                Lihat Semua →
+              </button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-data-table">
+                <thead>
+                  <tr>
+                    <th>ID &amp; Pelanggan</th>
+                    <th>Layanan</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="overviewRecentOrdersBody">
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Low Stock Quick Review Card -->
+          <div class="admin-card">
+            <div class="desktop-card-header">
+              <div>
+                <div class="desktop-card-title">Status Stok Bahan Baku</div>
+                <div class="desktop-card-subtitle">Ketersediaan deterjen, pewangi &amp; kemasan</div>
+              </div>
+              <button class="btn-link" onclick="document.querySelector('[data-tab=\'tabInventory\']').click();" style="font-size:0.8rem;font-weight:700;">
+                Kelola Stok →
+              </button>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;" id="overviewStockPreviewList">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- ====================================================
+           TAB 2: KELOLA PESANAN (ORDER MANAGEMENT)
+           ==================================================== -->
+      <section class="admin-tab-view" id="tabOrders">
+        <div class="admin-page-header">
+          <div class="page-title-group">
+            <h1>Manajemen &amp; Antrean Pesanan</h1>
+            <p>Kelola tahapan cucian pelanggan, perbarui status, dan cetak struk resi.</p>
+          </div>
+          <div class="header-action-group">
+            <button class="btn-primary btn-sm" id="btnOrdersNewOrder" style="display:flex;align-items:center;gap:6px;padding:9px 18px;">
+              <i data-lucide="plus-circle" style="width:16px;height:16px;"></i>
+              <span>+ Pesanan Manual Baru</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <!-- Filter Toolbar -->
+          <div class="filter-toolbar">
+            <div class="filter-search-box">
+              <i data-lucide="search"></i>
+              <input type="text" id="orderSearchInput" placeholder="Cari ID pesanan, nama, no HP...">
+            </div>
+
+            <div class="filter-chips-row">
+              <button class="filter-chip active" data-order-filter="all">Semua</button>
+              <button class="filter-chip" data-order-filter="Order Received">Diterima</button>
+              <button class="filter-chip" data-order-filter="Pickup Scheduled">Penjemputan</button>
+              <button class="filter-chip" data-order-filter="Clothes Picked Up">Dijemput</button>
+              <button class="filter-chip" data-order-filter="Processing">Sedang Dicuci</button>
+              <button class="filter-chip" data-order-filter="Ready for Delivery">Siap Antar</button>
+              <button class="filter-chip" data-order-filter="Delivered">Selesai</button>
+            </div>
+          </div>
+
+          <!-- Orders Table -->
+          <div class="table-responsive">
+            <table class="admin-data-table">
+              <thead>
+                <tr>
+                  <th>No. Pesanan</th>
+                  <th>Tanggal</th>
+                  <th>Pelanggan</th>
+                  <th>Layanan &amp; Berat</th>
+                  <th>Aroma / Catatan</th>
+                  <th>Total Bayar</th>
+                  <th>Status Cucian</th>
+                  <th>Aksi Operasional</th>
+                </tr>
+              </thead>
+              <tbody id="ordersFullTableBody">
+                <!-- Rendered dynamically by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ====================================================
+           TAB 3: MANAJEMEN STOK & BAHAN BAKU (INVENTORY)
+           ==================================================== -->
+      <section class="admin-tab-view" id="tabInventory">
+        <div class="admin-page-header">
+          <div class="page-title-group">
+            <h1>Inventaris Stok Bahan Baku Laundry</h1>
+            <p>Kelola deterjen, pewangi, softener, plastik packing, dan perlengkapan workshop.</p>
+          </div>
+          <div class="header-action-group">
+            <button class="btn-primary btn-sm" id="btnModalNewItem" style="display:flex;align-items:center;gap:6px;padding:9px 18px;">
+              <i data-lucide="plus" style="width:16px;height:16px;"></i>
+              <span>Tambah Bahan Baku</span>
+            </button>
+            <button class="btn-secondary btn-sm" id="btnInventoryRestock" style="display:flex;align-items:center;gap:6px;padding:9px 18px;">
+              <i data-lucide="package-plus" style="width:16px;height:16px;"></i>
+              <span>Catat Restock</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <!-- Inventory Filter Toolbar -->
+          <div class="filter-toolbar">
+            <div class="filter-search-box">
+              <i data-lucide="search"></i>
+              <input type="text" id="inventorySearchInput" placeholder="Cari nama bahan, SKU, supplier...">
+            </div>
+
+            <div class="filter-chips-row">
+              <button class="filter-chip active" data-inv-filter="all">Semua Kategori</button>
+              <button class="filter-chip" data-inv-filter="Bahan Cuci">Bahan Cuci</button>
+              <button class="filter-chip" data-inv-filter="Pewangi & Softener">Pewangi &amp; Softener</button>
+              <button class="filter-chip" data-inv-filter="Kemasan & Packing">Kemasan &amp; Packing</button>
+              <button class="filter-chip" data-inv-filter="Peralatan & Hanger">Peralatan</button>
+              <button class="filter-chip" data-inv-filter="low-stock" style="color:var(--color-danger);border-color:#FCA5A5;">
+                ⚠️ Stok Menipis
+              </button>
+            </div>
+          </div>
+
+          <!-- Inventory Table -->
+          <div class="table-responsive">
+            <table class="admin-data-table">
+              <thead>
+                <tr>
+                  <th>SKU &amp; Nama Bahan</th>
+                  <th>Kategori</th>
+                  <th>Ketersediaan Stok</th>
+                  <th>Satuan</th>
+                  <th>Status</th>
+                  <th>Harga Satuan</th>
+                  <th>Supplier / Terakhir Restock</th>
+                  <th>Aksi Stok</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody">
+                <!-- Rendered dynamically by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ====================================================
+           TAB 4: RIWAYAT MUTASI & PEMAKAIAN STOK
+           ==================================================== -->
+      <section class="admin-tab-view" id="tabLogs">
+        <div class="admin-page-header">
+          <div class="page-title-group">
+            <h1>Log Mutasi &amp; Pemakaian Stok</h1>
+            <p>Catatan audit otomatis setiap kali bahan berkurang saat mencuci atau bertambah saat restock.</p>
+          </div>
+          <div class="header-action-group">
+            <button class="btn-secondary btn-sm" id="btnExportLogs" style="display:flex;align-items:center;gap:6px;padding:9px 18px;">
+              <i data-lucide="download" style="width:16px;height:16px;"></i>
+              <span>Export CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="table-responsive">
+            <table class="admin-data-table">
+              <thead>
+                <tr>
+                  <th>Waktu</th>
+                  <th>Nama Bahan</th>
+                  <th>Jenis Mutasi</th>
+                  <th>Jumlah</th>
+                  <th>Keterangan / Referensi Pesanan</th>
+                  <th>Operator</th>
+                </tr>
+              </thead>
+              <tbody id="logsTableBody">
+                <!-- Rendered dynamically by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+  <!-- ====================================================
+       MODAL: DETAIL & CETAK STRUK RESI PESANAN
+       ==================================================== -->
+  <div class="admin-modal-overlay" id="modalOrderDetail">
+    <div class="admin-modal-box" style="max-width:520px;">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title">Struk &amp; Resi Cucian</h3>
+        <button class="btn-modal-close-icon" onclick="closeAdminModal('modalOrderDetail')">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="admin-modal-body">
+        
+        <!-- Printable Receipt Paper -->
+        <div class="receipt-paper" id="printableReceiptArea">
+          <div class="receipt-header">
+            <h3>LAUNDRIGO WORKSHOP</h3>
+            <div>On-demand Laundry Pickup &amp; Delivery</div>
+            <div>WhatsApp: 0812-3456-7890 • Jakarta</div>
+          </div>
+
+          <div class="receipt-row">
+            <span>No. Resi:</span>
+            <strong id="rcptOrderId">LDG-XXXXX</strong>
+          </div>
+          <div class="receipt-row">
+            <span>Tanggal:</span>
+            <span id="rcptDate">-</span>
+          </div>
+          <div class="receipt-row">
+            <span>Pelanggan:</span>
+            <strong id="rcptCustomer">-</strong>
+          </div>
+          <div class="receipt-row">
+            <span>Alamat:</span>
+            <span id="rcptAddress" style="max-width:240px;text-align:right;">-</span>
+          </div>
+
+          <div class="receipt-divider"></div>
+
+          <div class="receipt-row">
+            <span id="rcptService">Layanan Laundry</span>
+            <span id="rcptWeight">- kg</span>
+          </div>
+          <div class="receipt-row">
+            <span>Pilihan Aroma:</span>
+            <span id="rcptScent">-</span>
+          </div>
+          <div class="receipt-row" id="rcptAddonsRow">
+            <span>Add-ons:</span>
+            <span id="rcptAddons">-</span>
+          </div>
+
+          <div class="receipt-divider"></div>
+
+          <div class="receipt-row">
+            <span>Subtotal:</span>
+            <span id="rcptSubtotal">Rp 0</span>
+          </div>
+          <div class="receipt-row">
+            <span>Diskon:</span>
+            <span id="rcptDiscount">Rp 0</span>
+          </div>
+          <div class="receipt-row" style="font-size:1rem;font-weight:800;margin-top:6px;">
+            <span>TOTAL BAYAR:</span>
+            <span id="rcptTotal">Rp 0</span>
+          </div>
+          <div class="receipt-row">
+            <span>Metode Bayar:</span>
+            <span id="rcptPayMethod">COD</span>
+          </div>
+          <div class="receipt-row">
+            <span>Status Cucian:</span>
+            <strong id="rcptStatus">Diterima</strong>
+          </div>
+
+          <div class="receipt-divider"></div>
+          <div style="text-align:center;font-size:0.75rem;color:#64748B;">
+            Terima kasih telah mempercayakan pakaian Anda kepada LaundriGo.<br>
+            Higienis • Wangi • Rapi Bebas Kusut
+          </div>
+        </div>
+
+      </div>
+      <div class="admin-modal-footer">
+        <button class="btn-secondary" onclick="closeAdminModal('modalOrderDetail')">Tutup</button>
+        <button class="btn-primary" onclick="printReceipt()" style="display:flex;align-items:center;gap:6px;">
+          <i data-lucide="printer" style="width:16px;height:16px;"></i>
+          <span>Cetak Struk Resi</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ====================================================
+       MODAL: RESTOCK BAHAN BAKU CEPAT
+       ==================================================== -->
+  <div class="admin-modal-overlay" id="modalRestock">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title">Restock Penambahan Bahan Baku</h3>
+        <button class="btn-modal-close-icon" onclick="closeAdminModal('modalRestock')">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="formRestock">
+        <div class="admin-modal-body">
+          <div class="form-group-admin">
+            <label for="restockItemSelect">Pilih Bahan Baku</label>
+            <select id="restockItemSelect" required>
+              <!-- Diisi dinamis -->
+            </select>
+          </div>
+
+          <div class="form-group-admin">
+            <label for="restockQuantity">Jumlah Tambahan Masuk</label>
+            <input type="number" id="restockQuantity" min="0.1" step="any" placeholder="contoh: 20" required>
+          </div>
+
+          <div class="form-group-admin">
+            <label for="restockSupplier">Supplier / Nomor Faktur PO</label>
+            <input type="text" id="restockSupplier" placeholder="contoh: PT Chem Supply / PO-9912">
+          </div>
+
+          <div class="form-group-admin">
+            <label for="restockNotes">Catatan Pembelian</label>
+            <input type="text" id="restockNotes" placeholder="contoh: Pembelian berkala awal bulan">
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeAdminModal('modalRestock')">Batal</button>
+          <button type="submit" class="btn-primary">Konfirmasi Restock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ====================================================
+       MODAL: TAMBAH ITEM BAHAN BAKU BARU
+       ==================================================== -->
+  <div class="admin-modal-overlay" id="modalNewInventory">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title">Tambah Item Bahan Baku Baru</h3>
+        <button class="btn-modal-close-icon" onclick="closeAdminModal('modalNewInventory')">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="formNewInventory">
+        <div class="admin-modal-body">
+          <div class="form-group-admin">
+            <label for="newInvName">Nama Bahan Baku / Perlengkapan</label>
+            <input type="text" id="newInvName" placeholder="contoh: Deterjen Bubuk Oxy Extra" required>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group-admin">
+              <label for="newInvCategory">Kategori</label>
+              <select id="newInvCategory">
+                <option value="Bahan Cuci">Bahan Cuci</option>
+                <option value="Pewangi & Softener">Pewangi &amp; Softener</option>
+                <option value="Kemasan & Packing">Kemasan &amp; Packing</option>
+                <option value="Peralatan & Hanger">Peralatan &amp; Hanger</option>
+              </select>
+            </div>
+            <div class="form-group-admin">
+              <label for="newInvUnit">Satuan</label>
+              <select id="newInvUnit">
+                <option value="Liter">Liter</option>
+                <option value="Kg">Kg</option>
+                <option value="Pcs">Pcs</option>
+                <option value="Pack">Pack</option>
+                <option value="Roll">Roll</option>
+                <option value="Botol">Botol</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group-admin">
+              <label for="newInvStock">Stok Awal Saat Ini</label>
+              <input type="number" id="newInvStock" min="0" step="any" placeholder="contoh: 50" required>
+            </div>
+            <div class="form-group-admin">
+              <label for="newInvMinStock">Batas Minimum Peringatan</label>
+              <input type="number" id="newInvMinStock" min="0" step="any" placeholder="contoh: 15" required>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group-admin">
+              <label for="newInvPrice">Harga Beli per Satuan (Rp)</label>
+              <input type="number" id="newInvPrice" min="0" placeholder="contoh: 25000">
+            </div>
+            <div class="form-group-admin">
+              <label for="newInvSupplier">Nama Supplier</label>
+              <input type="text" id="newInvSupplier" placeholder="contoh: CV Aroma Wangi">
+            </div>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeAdminModal('modalNewInventory')">Batal</button>
+          <button type="submit" class="btn-primary">Simpan Bahan Baku</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ====================================================
+       MODAL: TAMBAH PESANAN MANUAL BARU (WALK-IN)
+       ==================================================== -->
+  <div class="admin-modal-overlay" id="modalNewOrder">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title">Input Pesanan Laundry Manual (Walk-in)</h3>
+        <button class="btn-modal-close-icon" onclick="closeAdminModal('modalNewOrder')">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="formNewOrder">
+        <div class="admin-modal-body">
+          <div class="form-group-admin">
+            <label for="orderCustomerName">Nama Pelanggan</label>
+            <input type="text" id="orderCustomerName" placeholder="contoh: Sarah Wijaya" required>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group-admin">
+              <label for="orderServiceSelect">Layanan</label>
+              <select id="orderServiceSelect">
+                <option value="wash-fold">Cuci &amp; Lipat (Rp 37.500/kg)</option>
+                <option value="wash-iron">Cuci &amp; Setrika Komplit (Rp 52.500/kg)</option>
+                <option value="ironing">Setrika Uap Saja (Rp 27.000/kg)</option>
+                <option value="dry-clean">Dry Cleaning (Rp 90.000/item)</option>
+                <option value="bedding">Bedding &amp; Selimut (Rp 67.500/kg)</option>
+                <option value="sneakers">Cuci Sepatu (Rp 120.000/pasang)</option>
+              </select>
+            </div>
+            <div class="form-group-admin">
+              <label for="orderWeight">Berat Cucian (kg / unit)</label>
+              <input type="number" id="orderWeight" min="0.5" step="0.5" value="4.0" required>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="form-group-admin">
+              <label for="orderScent">Pilihan Aroma</label>
+              <select id="orderScent">
+                <option value="Lavender Breeze">Lavender Breeze</option>
+                <option value="Ocean Fresh">Ocean Fresh</option>
+                <option value="Hypoallergenic">Hypoallergenic (Tanpa Wangi)</option>
+              </select>
+            </div>
+            <div class="form-group-admin">
+              <label for="orderPayMethod">Metode Pembayaran</label>
+              <select id="orderPayMethod">
+                <option value="Cash / Tunai">Cash / Tunai</option>
+                <option value="QRIS / Transfer">QRIS / Transfer</option>
+                <option value="COD">COD (Bayar saat antar)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group-admin">
+            <label for="orderAddress">Alamat Pengantaran</label>
+            <input type="text" id="orderAddress" placeholder="contoh: Jl. Dahlia No. 12, RT 02/04">
+          </div>
+
+          <div class="form-group-admin">
+            <label for="orderNotes">Catatan Khusus Pakaian</label>
+            <input type="text" id="orderNotes" placeholder="contoh: Ada noda teh di kemeja putih">
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeAdminModal('modalNewOrder')">Batal</button>
+          <button type="submit" class="btn-primary">Buat Pesanan &amp; Alokasikan Bahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" style="position:fixed;top:80px;right:24px;left:auto;width:340px;z-index:9999;"></div>
+
+  <!-- Scripts -->
+  <script src="shared.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
+

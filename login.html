@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>LaundriGo — Masuk & Daftar Akun</title>
+  <meta name="description" content="Masuk atau daftar akun LaundriGo untuk memesan layanan laundry antar-jemput secara online.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Base App Styles & Auth Specialized Styles -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body class="theme-light login-page">
+
+  <div class="login-shell">
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Auth Main Viewport -->
+    <main class="auth-viewport" id="authViewport">
+
+      <!-- Top Navigation -->
+      <div class="auth-nav-header">
+        <a href="index.html" class="btn-auth-back" title="Kembali ke Beranda">
+          <i data-lucide="arrow-left"></i>
+          <span>Beranda</span>
+        </a>
+        <div class="auth-help-pill">
+          <i data-lucide="info"></i>
+          <span>Mode Demo LocalStorage</span>
+        </div>
+      </div>
+
+      <!-- Brand Hero -->
+      <div class="auth-hero">
+        <div class="auth-logo-badge">
+          <img src="assets/logo.png" alt="LaundriGo Logo">
+        </div>
+        <h1 class="auth-hero-title">Laundri<span class="brand-highlight">Go</span></h1>
+        <p class="auth-hero-tagline" id="authTaglineText">Masuk atau buat akun untuk memesan laundry antar-jemput dengan mudah.</p>
+      </div>
+
+      <!-- Quick 1-Click Demo Login Banner -->
+      <div class="demo-quick-bar" id="btnQuickDemoLogin" role="button" tabindex="0" title="Klik untuk masuk instan sebagai Akun Demo Jane Doe">
+        <div class="demo-bar-left">
+          <div class="demo-sparkle-bubble">
+            <i data-lucide="sparkles"></i>
+          </div>
+          <div class="demo-bar-text">
+            <strong>Akun Demo: Jane Doe</strong>
+            <span>1-Klik Masuk (Mode Demonstrasi)</span>
+          </div>
+        </div>
+        <button type="button" class="btn-demo-pill" tabindex="-1">
+          <span>Masuk</span>
+          <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- Segmented Tab Switcher (Masuk vs Daftar) -->
+      <div class="auth-segmented-control" role="tablist">
+        <button type="button" class="auth-segment-btn active" id="tabBtnLogin" role="tab" aria-selected="true">
+          <i data-lucide="log-in"></i>
+          <span>Masuk</span>
+        </button>
+        <button type="button" class="auth-segment-btn" id="tabBtnRegister" role="tab" aria-selected="false">
+          <i data-lucide="user-plus"></i>
+          <span>Daftar Akun</span>
+        </button>
+      </div>
+
+      <!-- Auth Form Card Container -->
+      <div class="auth-form-card">
+
+        <!-- ========================================== -->
+        <!-- FORM 1: MASUK (LOGIN)                      -->
+        <!-- ========================================== -->
+        <form class="auth-form-view" id="loginForm" autocomplete="on">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <div class="input-with-icon">
+              <i data-lucide="mail" class="input-icon"></i>
+              <input 
+                type="email" 
+                id="loginEmail" 
+                name="email" 
+                placeholder="contoh: jane.doe@example.com" 
+                required 
+                autocomplete="username"
+                value="jane.doe@example.com"
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Kata Sandi</label>
+            <div class="input-with-icon">
+              <i data-lucide="lock" class="input-icon"></i>
+              <input 
+                type="password" 
+                id="loginPassword" 
+                name="password" 
+                placeholder="Masukkan kata sandi" 
+                required 
+                autocomplete="current-password"
+                class="has-toggle"
+                value="password123"
+              >
+              <button type="button" class="btn-toggle-password" id="toggleLoginPasswordBtn" title="Lihat/Sembunyikan kata sandi">
+                <i data-lucide="eye" id="toggleLoginPasswordIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-options-row">
+            <label class="checkbox-custom">
+              <input type="checkbox" id="rememberMe" checked>
+              <span>Ingat saya</span>
+            </label>
+            <button type="button" class="btn-forgot-password" id="forgotPasswordBtn">
+              Lupa Kata Sandi?
+            </button>
+          </div>
+
+          <button type="submit" class="btn-primary btn-block" id="loginSubmitBtn">
+            <span class="btn-text">Masuk</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+
+          <div class="auth-switch-hint">
+            Belum punya akun?
+            <button type="button" onclick="document.getElementById('tabBtnRegister').click()">Buat Akun</button>
+          </div>
+        </form>
+
+        <!-- ========================================== -->
+        <!-- FORM 2: DAFTAR BARU (REGISTER)            -->
+        <!-- ========================================== -->
+        <form class="auth-form-view hidden" id="registerForm" autocomplete="on">
+          <div class="form-group">
+            <label for="regName">Nama Lengkap</label>
+            <div class="input-with-icon">
+              <i data-lucide="user" class="input-icon"></i>
+              <input 
+                type="text" 
+                id="regName" 
+                name="name" 
+                placeholder="Masukkan nama lengkap Anda" 
+                required 
+                autocomplete="name"
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regPhone">Nomor Telepon</label>
+            <div class="input-with-icon">
+              <i data-lucide="phone" class="input-icon"></i>
+              <input 
+                type="tel" 
+                id="regPhone" 
+                name="phone" 
+                placeholder="Contoh: 0812-3456-7890" 
+                required 
+                autocomplete="tel"
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail">Email</label>
+            <div class="input-with-icon">
+              <i data-lucide="mail" class="input-icon"></i>
+              <input 
+                type="email" 
+                id="regEmail" 
+                name="email" 
+                placeholder="nama@email.com" 
+                required 
+                autocomplete="email"
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">Kata Sandi</label>
+            <div class="input-with-icon">
+              <i data-lucide="lock" class="input-icon"></i>
+              <input 
+                type="password" 
+                id="regPassword" 
+                name="password" 
+                placeholder="Minimal 6 karakter" 
+                required 
+                minlength="6"
+                autocomplete="new-password"
+                class="has-toggle"
+              >
+              <button type="button" class="btn-toggle-password" id="toggleRegPasswordBtn" title="Lihat/Sembunyikan kata sandi">
+                <i data-lucide="eye" id="toggleRegPasswordIcon"></i>
+              </button>
+            </div>
+
+            <!-- Interactive Password Strength Bar -->
+            <div class="password-strength-container" id="pwdStrengthBox">
+              <div class="strength-track">
+                <div class="strength-segment" id="seg1"></div>
+                <div class="strength-segment" id="seg2"></div>
+                <div class="strength-segment" id="seg3"></div>
+                <div class="strength-segment" id="seg4"></div>
+              </div>
+              <div class="strength-meta">
+                <span class="strength-text" id="strengthLabel" style="color:var(--color-gray);">Kekuatan Sandi</span>
+                <span class="strength-hint" id="strengthHint">Min. 6 karakter</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regPasswordConfirm">Konfirmasi Kata Sandi</label>
+            <div class="input-with-icon">
+              <i data-lucide="shield-check" class="input-icon"></i>
+              <input 
+                type="password" 
+                id="regPasswordConfirm" 
+                placeholder="Ketik ulang kata sandi" 
+                required 
+                minlength="6"
+                autocomplete="new-password"
+                class="has-toggle"
+              >
+              <button type="button" class="btn-toggle-password" id="toggleRegPasswordConfirmBtn" title="Lihat/Sembunyikan kata sandi">
+                <i data-lucide="eye" id="toggleRegConfirmIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <label class="checkbox-custom" style="align-items:flex-start;gap:8px;">
+            <input type="checkbox" id="regTermsAgree" required checked style="margin-top:2px;">
+            <span style="font-size:0.75rem;line-height:1.4;">Saya menyetujui Ketentuan Layanan &amp; Kebijakan Privasi LaundriGo.</span>
+          </label>
+
+          <button type="submit" class="btn-primary btn-block" id="regSubmitBtn">
+            <span class="btn-text">Daftar</span>
+            <i data-lucide="user-check"></i>
+          </button>
+
+          <div class="auth-switch-hint">
+            Sudah punya akun?
+            <button type="button" onclick="document.getElementById('tabBtnLogin').click()">Masuk</button>
+          </div>
+        </form>
+
+      </div>
+
+      <!-- Continue as Guest Action -->
+      <button type="button" class="btn-guest-action" id="btnGuestLogin">
+        <i data-lucide="user-check"></i>
+        <span>Lanjutkan sebagai Tamu</span>
+      </button>
+
+      <!-- Fallback hooks jika direferensikan oleh login.js -->
+      <div style="display:none;" aria-hidden="true">
+        <button type="button" id="btnGoogleLogin"></button>
+        <button type="button" id="btnAppleLogin"></button>
+      </div>
+
+      <!-- Catatan Demonstrasi -->
+      <div class="login-demo-notice">
+        Data akun demonstrasi disimpan di <strong>LocalStorage</strong> browser Anda untuk keperluan simulasi dan bukan merupakan sistem keamanan produksi.
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: LUPA KATA SANDI                     -->
+  <!-- ========================================== -->
+  <div class="modal-overlay" id="forgotPasswordModal">
+    <div class="modal-drawer">
+      <div class="modal-drag-handle"></div>
+
+      <div class="forgot-modal-header">
+        <div class="forgot-icon-wrap">
+          <i data-lucide="key-round"></i>
+        </div>
+        <h3 class="forgot-title">Atur Ulang Kata Sandi</h3>
+        <p class="forgot-desc">
+          Masukkan alamat email yang terdaftar untuk simulasi pemulihan kata sandi akun demo Anda.
+        </p>
+      </div>
+
+      <form id="forgotPasswordForm" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="form-group">
+          <label for="resetEmail">Email Terdaftar</label>
+          <div class="input-with-icon">
+            <i data-lucide="mail" class="input-icon"></i>
+            <input type="email" id="resetEmail" placeholder="contoh: jane.doe@example.com" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary btn-block" id="btnSendReset">
+          <span>Kirim Tautan Pemulihan</span>
+          <i data-lucide="send"></i>
+        </button>
+
+        <button type="button" class="btn-secondary btn-block" id="btnCloseForgotModal" style="margin-top:4px;">
+          <span>Kembali ke Halaman Masuk</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Page Controller Script -->
+  <script src="shared.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

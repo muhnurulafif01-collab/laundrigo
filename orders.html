@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>LaundriGo — Riwayat Pesanan & Pelacakan Cucian</title>
+  <meta name="description" content="Pantau status laundry Anda secara live dari penjemputan, pencucian, hingga pengantaran ke pintu Anda.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Desktop PC Mode Stylesheet -->
+  <link rel="stylesheet" href="desktop.css">
+</head>
+<body class="theme-light desktop-pc-mode app-page">
+
+  <!-- Header -->
+  <header class="home-header">
+    <div class="home-header-inner">
+      <a href="index.html" class="home-brand">
+        <img src="assets/logo.png" alt="LaundriGo Logo">
+        <span class="home-brand-name">Laundri<span>Go</span></span>
+      </a>
+
+      <nav class="home-nav-links" aria-label="Navigasi Utama">
+        <a href="index.html" class="home-nav-link">Beranda</a>
+        <a href="booking.html" class="home-nav-link">Pesan Laundry</a>
+        <a href="orders.html" class="home-nav-link active">Pesanan Saya</a>
+        <a href="profile.html" class="home-nav-link">Profil Saya</a>
+        <a href="login.html" class="home-nav-link home-nav-logout">Keluar</a>
+      </nav>
+
+      <div class="home-header-actions">
+        <a href="booking.html" class="btn-primary btn-sm" style="padding:9px 16px;border-radius:12px;">
+          Pesan Sekarang
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-layout-wrapper">
+    <!-- DESKTOP PC LAYOUT for Orders -->
+    <div class="desktop-pc-layout">
+      <main class="desktop-main-content">
+        <div class="desktop-page-header">
+          <div>
+            <h1 class="page-header-title">Pesanan Saya</h1>
+            <p class="page-header-sub">Pantau status dan riwayat laundry Anda</p>
+          </div>
+          <a href="booking.html" class="btn-primary btn-sm" style="display:flex;align-items:center;gap:7px;padding:10px 20px;font-size:0.875rem;border-radius:12px;">
+            <i data-lucide="plus" style="width:16px;height:16px;"></i>
+            Pesan Laundry
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="desktop-stats-row" id="desktopOrdersStats">
+          <!-- Diisi oleh desktop.js -->
+        </div>
+
+        <!-- Orders Table -->
+        <div class="desktop-card">
+          <div class="desktop-card-header">
+            <div>
+              <div class="desktop-card-title">Semua Pesanan</div>
+              <div class="desktop-card-subtitle">Riwayat lengkap transaksi laundry (klik Detail untuk melacak status)</div>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="desktop-orders-table" id="desktopOrdersTableFull">
+              <thead>
+                <tr>
+                  <th>ID Pesanan</th>
+                  <th>Layanan</th>
+                  <th>Tanggal</th>
+                  <th>Berat</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="desktopOrdersBodyFull">
+                <!-- Diisi oleh desktop.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="toast-container" id="toastContainerDesktop" style="position:fixed;top:24px;right:24px;left:auto;width:320px;z-index:9999;"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Navigasi Bawah Khusus Layar HP -->
+  <nav class="home-mobile-bottom-nav" aria-label="Navigasi Mobile">
+    <a href="index.html" class="nav-item">
+      <i data-lucide="home"></i>
+      <span>Beranda</span>
+    </a>
+    <a href="booking.html" class="nav-item">
+      <i data-lucide="plus-circle"></i>
+      <span>Pesan Laundry</span>
+    </a>
+    <a href="orders.html" class="nav-item active">
+      <i data-lucide="package"></i>
+      <span>Pesanan Saya</span>
+    </a>
+    <a href="profile.html" class="nav-item">
+      <i data-lucide="user"></i>
+      <span>Profil Saya</span>
+    </a>
+    <a href="login.html" class="nav-item">
+      <i data-lucide="log-out"></i>
+      <span>Keluar</span>
+    </a>
+  </nav>
+
+  <!-- ========================================== -->
+  <!-- ORDER TRACKING & DETAILS MODAL DRAWER      -->
+  <!-- ========================================== -->
+  <div class="modal-overlay" id="orderDetailModal">
+    <div class="modal-drawer">
+      <div class="modal-drag-handle"></div>
+      
+      <div class="modal-header">
+        <div>
+          <span class="modal-subtitle">Rincian Pelacakan</span>
+          <h3 class="modal-title" id="trackOrderId">LDG-82914</h3>
+        </div>
+        <button class="btn-modal-close" id="closeTrackingModalBtn">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="modal-scroll-body">
+        
+        <!-- Live Status Hero Card -->
+        <div class="tracking-hero-card">
+          <div class="tracking-hero-top">
+            <div>
+              <span class="label-tiny">Status Terkini</span>
+              <h4 class="tracking-current-status-text" id="trackStatusHero">Sedang Dicuci & Disetrika</h4>
+            </div>
+            <span class="status-pill status-pill-active" id="trackStatusHeroPill">Processing</span>
+          </div>
+          <p class="tracking-hero-estimate" id="trackHeroEstimate">Estimasi pengantaran: Besok sebelum 17:00 WIB</p>
+        </div>
+
+        <!-- DEMO SIMULATOR TOOLBAR: Majukan & Reset Status -->
+        <div class="demo-controller-box">
+          <div class="demo-ctrl-header">
+            <div class="demo-ctrl-title">
+              <i data-lucide="sliders"></i>
+              <span>Simulator Pelacakan Interaktif</span>
+            </div>
+            <span class="ctrl-badge">Mode Demo</span>
+          </div>
+          <p class="demo-ctrl-desc">Klik tombol di bawah untuk memajukan pesanan ini melewati 6 tahapan status secara live:</p>
+          <div class="demo-ctrl-buttons">
+            <button class="btn-ctrl-advance" id="btnAdvanceStatus">
+              <i data-lucide="fast-forward"></i>
+              <span>Majukan Status ⏩</span>
+            </button>
+            <button class="btn-ctrl-reset" id="btnResetStatus" title="Reset ke Status Awal">
+              <i data-lucide="rotate-ccw"></i>
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 6-STEP PROGRESS TIMELINE -->
+        <div class="timeline-section">
+          <h4 class="timeline-title">Garis Waktu Pelacakan Langsung</h4>
+          <div class="tracking-timeline" id="trackingTimelineContainer">
+            <!-- Di-render dinamis oleh orders.js -->
+          </div>
+        </div>
+
+        <!-- Order Items & Invoice Breakdown -->
+        <div class="receipt-card">
+          <h4 class="receipt-title">Rincian Nota Cucian</h4>
+          <div class="receipt-line">
+            <span class="label">Layanan</span>
+            <span class="value" id="trackService">Cuci dan Lipat</span>
+          </div>
+          <div class="receipt-line">
+            <span class="label">Berat Cucian</span>
+            <span class="value" id="trackWeight">4.0 kg</span>
+          </div>
+          <div class="receipt-line">
+            <span class="label">Pewangi</span>
+            <span class="value" id="trackScent">Lavender Breeze</span>
+          </div>
+          <div class="receipt-line">
+            <span class="label">Perawatan Ekstra</span>
+            <span class="value" id="trackAddons">Tidak ada</span>
+          </div>
+          <div class="receipt-line">
+            <span class="label">Jadwal Jemput</span>
+            <span class="value" id="trackScheduleTime">Hari Ini • 08:00 - 10:00 WIB</span>
+          </div>
+          <div class="receipt-line">
+            <span class="label">Alamat Antar</span>
+            <span class="value" id="trackAddress">Jl. Melati No. 42</span>
+          </div>
+          <div class="receipt-line">
+            <span class="label">Metode Bayar</span>
+            <span class="value" id="trackPaymentMethod">COD</span>
+          </div>
+          <div class="receipt-divider"></div>
+          <div class="receipt-line total-receipt-line">
+            <span>Total Biaya</span>
+            <span class="price" id="trackTotalPrice">Rp 142.500</span>
+          </div>
+        </div>
+
+        <!-- Batalkan Pesanan Action -->
+        <div class="order-action-card" id="cancelOrderContainer">
+          <button class="btn-danger-outline" id="btnCancelThisOrder">
+            <i data-lucide="x-circle"></i>
+            <span>Batalkan Pesanan Ini</span>
+          </button>
+          <p class="cancel-note" id="cancelEligibilityNote">Pesanan hanya dapat dibatalkan sebelum kurir menjemput cucian.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="orders.js"></script>
+  <script src="desktop.js"></script>
+</body>
+</html>
+
